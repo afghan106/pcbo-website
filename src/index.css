@@ -1,0 +1,120 @@
+:root {
+  --pcbo-blue: #0961c5;
+  --pcbo-blue-dark: #064a94;
+  --pcbo-orange: #ff9800;
+  --pcbo-gold: #c47e00;
+  --pcbo-cream: #faf7f0;
+  --pcbo-ink: #22303c;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  margin: 0;
+  color: var(--pcbo-ink);
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
+    'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue', sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden;
+}
+
+::selection { background: rgba(255, 152, 0, .35); }
+a { transition: color .25s ease, background-color .25s ease, transform .25s ease, box-shadow .25s ease; }
+img { max-width: 100%; }
+
+/* Reveal-on-scroll (enabled from App.js so content is never hidden without JS) */
+.reveal-ready [data-reveal] {
+  opacity: 0;
+  transform: translateY(34px);
+  transition: opacity .8s ease, transform .8s cubic-bezier(.22, .61, .36, 1);
+  transition-delay: var(--reveal-delay, 0s);
+  will-change: opacity, transform;
+}
+.reveal-ready [data-reveal='left'] { transform: translateX(-38px); }
+.reveal-ready [data-reveal='right'] { transform: translateX(38px); }
+.reveal-ready [data-reveal='zoom'] { transform: translateY(18px) scale(.96); }
+.reveal-ready [data-reveal].is-visible { opacity: 1; transform: none; }
+
+.page-enter { animation: pageFade .55s ease both; }
+@keyframes pageFade {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: none; }
+}
+
+.btn-pcbo {
+  --bs-btn-bg: var(--pcbo-orange);
+  --bs-btn-border-color: var(--pcbo-orange);
+  --bs-btn-hover-bg: #f57c00;
+  --bs-btn-hover-border-color: #f57c00;
+  --bs-btn-active-bg: #ef6c00;
+  --bs-btn-active-border-color: #ef6c00;
+  --bs-btn-color: #fff;
+  --bs-btn-hover-color: #fff;
+  --bs-btn-active-color: #fff;
+  font-weight: 600;
+  box-shadow: 0 8px 20px rgba(255, 152, 0, .28);
+}
+.btn-pcbo:hover { transform: translateY(-2px); box-shadow: 0 12px 26px rgba(255, 152, 0, .34); }
+
+.hover-lift { transition: transform .45s cubic-bezier(.22, .61, .36, 1), box-shadow .45s ease; }
+.hover-lift:hover { transform: translateY(-8px); box-shadow: 0 1.25rem 2.5rem rgba(9, 45, 80, .16) !important; }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important;
+  }
+  .reveal-ready [data-reveal] { opacity: 1; transform: none; }
+}
+
+/* ============================================================
+   PASHTO (RTL) SUPPORT
+   When the visitor picks پښتو, LanguageContext sets
+   <html lang="ps" dir="rtl">. The rules below make Bootstrap
+   and the custom styles flip correctly right-to-left.
+   ============================================================ */
+
+/* Pashto needs a font with Pashto letters (Georgia has none),
+   and letter-spacing must be 0 or Pashto letters disconnect. */
+html[lang='ps'] body {
+  font-family: 'Noto Naskh Arabic', 'Segoe UI', Tahoma, Arial, sans-serif;
+  line-height: 1.9;
+}
+html[lang='ps'] *,
+html[lang='ps'] *::before,
+html[lang='ps'] *::after {
+  font-family: 'Noto Naskh Arabic', 'Segoe UI', Tahoma, Arial, sans-serif !important;
+  letter-spacing: 0 !important;
+}
+
+/* Bootstrap's normal CSS uses physical left/right for lists;
+   move the list indent to the right side in RTL. */
+[dir='rtl'] ul:not(.navbar-nav):not(.list-unstyled),
+[dir='rtl'] ol {
+  padding-right: 2rem;
+  padding-left: 0;
+}
+
+/* Scroll-reveal slides in from the correct side in RTL. */
+[dir='rtl'].reveal-ready [data-reveal='left'] { transform: translateX(38px); }
+[dir='rtl'].reveal-ready [data-reveal='right'] { transform: translateX(-38px); }
+[dir='rtl'].reveal-ready [data-reveal].is-visible { transform: none; }
+
+/* On phones the side slide-in would push content past the screen
+   edge (in RTL it even shifts the whole page), so slide up instead. */
+@media (max-width: 767.98px) {
+  .reveal-ready [data-reveal='left'],
+  .reveal-ready [data-reveal='right'],
+  [dir='rtl'].reveal-ready [data-reveal='left'],
+  [dir='rtl'].reveal-ready [data-reveal='right'] {
+    transform: translateY(28px);
+  }
+  .reveal-ready [data-reveal].is-visible { transform: none; }
+}
+
+/* Never allow sideways scrolling. "clip" (unlike "hidden") does not
+   break the sticky navbar. */
+html, body { overflow-x: clip; }

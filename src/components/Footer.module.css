@@ -1,0 +1,16 @@
+.footer { background: #1f1f1f; color: #fff; padding: 3.5rem 0 1.25rem; }
+.heading { font-size: 1.15rem; font-weight: 700; margin-bottom: 1rem; color: #f0a500; }
+.link { color: #fff; text-decoration: none; display: inline-block; }
+.link:hover { color: #f0a500; transform: translateX(4px); }
+:global([dir='rtl']) .link:hover { transform: translateX(-4px); }
+.socialIcons a { color: #fff; font-size: 1.3rem; }
+.socialIcons a:hover { color: #f0a500; transform: translateY(-3px) scale(1.1); }
+.map { border: 1px solid #3a3a3a; }
+.bottom {
+  text-align: center;
+  margin-top: 2.5rem;
+  padding-top: 1rem;
+  border-top: 1px solid #333;
+  color: #ccc;
+  font-size: .92rem;
+}

@@ -1,0 +1,18 @@
+.aboutSection { background: #fafafa; }
+.line {
+  width: min(50%, 420px); height: 4px;
+  margin: 0 auto 3rem;
+  border-radius: 999px;
+  background: linear-gradient(90deg, transparent, var(--pcbo-orange), transparent);
+}
+.heading { position: relative; padding-bottom: .65rem; }
+.heading::after {
+  content: ''; position: absolute; inset-inline-start: 0; bottom: 0;
+  width: 64px; height: 4px; border-radius: 999px;
+  background: var(--pcbo-orange);
+  transition: width .45s ease;
+}
+.heading:hover::after { width: 150px; }
+.text { font-size: 1.13rem; line-height: 1.85; color: #37434d; }
+.image { width: min(100%, 450px); aspect-ratio: 1; object-fit: cover; transition: transform .6s ease, box-shadow .6s ease; }
+.image:hover { transform: translateY(-6px) scale(1.015); }

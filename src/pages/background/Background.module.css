@@ -1,0 +1,47 @@
+.paper {
+  min-height: 100vh;
+  background-color: #f9f5ee;
+  background-image: url('../../assets/paper-fibers.webp');
+  font-family: Georgia, 'Times New Roman', serif;
+}
+.paper :global(.container) { max-width: 960px; }
+.title {
+  font-size: clamp(2rem, 5.5vw, 3rem);
+  text-align: center;
+  text-transform: uppercase;
+  font-weight: 800;
+  margin-bottom: .4rem;
+}
+.subtitle { text-align: center; font-style: italic; font-size: 1.15rem; margin-bottom: 2.8rem; color: #5b5240; }
+.article { line-height: 1.85; font-size: 1.1rem; text-align: justify; }
+.article p:first-of-type::first-letter {
+  float: left;
+  font-size: 3.6rem;
+  font-weight: 800;
+  line-height: .95;
+  padding-right: .65rem;
+  color: #0961c5;
+}
+.floatLeft, .floatRight {
+  width: min(42%, 380px);
+  height: auto;
+  transition: transform .55s ease, box-shadow .55s ease;
+}
+.floatLeft { float: inline-start; margin: .35rem 0 .8rem; margin-inline-end: 1.4rem; }
+.floatRight { float: inline-end; margin: .35rem 0 .8rem; margin-inline-start: 1.4rem; }
+.floatLeft:hover, .floatRight:hover { transform: translateY(-4px) scale(1.015); }
+.text { clear: both; margin-bottom: 1.8rem; }
+@media (max-width: 767.98px) {
+  .floatLeft, .floatRight { float: none; width: 100%; margin: 0 0 1.2rem; display: block; }
+  .article { text-align: start; }
+}
+
+/* No drop-cap in Pashto: separating the first letter breaks the word. */
+:global([dir='rtl']) .article p:first-of-type::first-letter {
+  float: none;
+  font-size: inherit;
+  font-weight: inherit;
+  line-height: inherit;
+  padding-right: 0;
+  color: inherit;
+}

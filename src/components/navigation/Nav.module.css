@@ -1,0 +1,94 @@
+.header {
+  position: sticky;
+  top: 0;
+  z-index: 1030;
+  animation: slideDown .6s ease both;
+}
+.topBar {
+  padding: .45rem 0;
+  background: #1a1a1a;
+  color: #fff;
+  transition: padding .3s ease, opacity .3s ease;
+}
+.scrolled .topBar { padding-top: .2rem; padding-bottom: .2rem; }
+.socialIcons a { color: #fff; font-size: 1rem; }
+.socialIcons a:hover { color: var(--pcbo-orange); transform: translateY(-2px) scale(1.12); }
+.navbar {
+  padding: .55rem 0;
+  background: linear-gradient(90deg, #064a94, #0961c5);
+  box-shadow: 0 4px 18px rgba(6, 45, 90, .18);
+  transition: padding .3s ease, box-shadow .3s ease;
+}
+.scrolled .navbar { padding-top: .25rem; padding-bottom: .25rem; box-shadow: 0 10px 28px rgba(6, 45, 90, .28); }
+.logo {
+  width: 64px; height: 64px;
+  object-fit: cover;
+  border-radius: 50%;
+  background: #fff;
+  transition: width .3s ease, height .3s ease, transform .3s ease;
+}
+.scrolled .logo { width: 50px; height: 50px; }
+.logo:hover { transform: rotate(5deg) scale(1.05); }
+.brandText { font-size: 1.45rem; font-weight: 800; letter-spacing: .08em; }
+.navLink {
+  position: relative;
+  color: #fff !important;
+  font-size: 1.08rem;
+  font-weight: 600;
+}
+.navLink::after {
+  content: '';
+  position: absolute;
+  left: .75rem; right: .75rem; bottom: .25rem;
+  height: 2px;
+  background: #7fd0ff;
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform .3s ease;
+}
+.navLink:hover, .navLink.active { color: #bfe6ff !important; }
+.navLink:hover::after, .navLink.active::after { transform: scaleX(1); }
+@keyframes slideDown { from { transform: translateY(-24px); opacity: 0; } to { transform: none; opacity: 1; } }
+
+/* Menu links pushed to the end side (right in English, left in Pashto).
+   Logical margin, so it flips automatically with dir="rtl". */
+.navList { margin-inline-start: auto; }
+
+/* Language switcher: "English | پښتو" pill, always visible. */
+.langSwitch {
+  display: inline-flex;
+  align-items: center;
+  gap: .15rem;
+  margin-inline-start: auto;
+  padding: .2rem .45rem;
+  border: 1px solid rgba(255, 255, 255, .45);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, .12);
+  white-space: nowrap;
+}
+.langBtn {
+  border: 0;
+  background: transparent;
+  color: rgba(255, 255, 255, .75);
+  font-size: .95rem;
+  font-weight: 600;
+  line-height: 1.4;
+  padding: .15rem .5rem;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: color .25s ease, background-color .25s ease;
+}
+.langBtn:hover { color: #fff; }
+.langActive { background: var(--pcbo-orange); color: #fff !important; }
+.langDivider { color: rgba(255, 255, 255, .5); font-size: .85rem; }
+
+@media (min-width: 992px) {
+  /* Desktop: switcher after the menu links. */
+  .langSwitch { order: 3; margin-inline-start: 1rem; }
+}
+@media (max-width: 991.98px) {
+  .logo { width: 52px; height: 52px; }
+  .navLink::after { inset-inline-start: 0; inset-inline-end: auto; width: 42px; }
+  .langSwitch { margin-inline-end: .5rem; }
+  .langBtn { font-size: .9rem; padding: .1rem .4rem; }
+}

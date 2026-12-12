@@ -1,0 +1,42 @@
+.hero {
+  position: relative;
+  display: flex;
+  align-items: center;
+  min-height: min(92vh, 820px);
+  padding: 5rem 0;
+  overflow: hidden;
+  isolation: isolate;
+}
+.heroImage {
+  position: absolute; inset: 0; z-index: -2;
+  width: 100%; height: 100%;
+  object-fit: cover; object-position: center;
+  animation: heroZoom 9s ease-out both;
+}
+.overlay {
+  position: absolute; inset: 0; z-index: -1;
+  background: linear-gradient(90deg, rgba(8, 28, 48, .58), rgba(8, 28, 48, .18) 68%, rgba(8, 28, 48, .05));
+}
+/* In Pashto the text box is on the right, so the dark side flips too. */
+:global([dir='rtl']) .overlay {
+  background: linear-gradient(270deg, rgba(8, 28, 48, .58), rgba(8, 28, 48, .18) 68%, rgba(8, 28, 48, .05));
+}
+.contentBox {
+  color: #f8fbff;
+  background: rgba(12, 24, 38, .58);
+  border: 1px solid rgba(255, 255, 255, .18);
+  border-radius: 1.25rem;
+  backdrop-filter: blur(10px);
+  box-shadow: 0 1.5rem 3.5rem rgba(0, 0, 0, .3);
+  animation: slideLeft 1s cubic-bezier(.22, .61, .36, 1) both;
+}
+.title { line-height: 1.12; animation: fadeUp .9s .15s ease both; }
+.text { line-height: 1.75; animation: fadeUp .9s .3s ease both; }
+.contentBox :global(.btn) { animation: fadeUp .9s .45s ease both; }
+@keyframes heroZoom { from { transform: scale(1.08); } to { transform: scale(1); } }
+@keyframes slideLeft { from { transform: translateX(-56px); opacity: 0; } to { transform: none; opacity: 1; } }
+@keyframes fadeUp { from { transform: translateY(24px); opacity: 0; } to { transform: none; opacity: 1; } }
+@media (max-width: 767.98px) {
+  .hero { min-height: 78vh; padding: 3.5rem 0; }
+  .overlay { background: rgba(8, 28, 48, .42); }
+}
